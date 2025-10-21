@@ -43,8 +43,8 @@ export default class AuthService {
       Reflect.deleteProperty(user, 'password');
       Reflect.deleteProperty(user, 'salt');
       return { user, token };
-    } catch (error) {
-      if (error.name === 'MongoError' && error.code === 11000) {
+    } catch (error: any) {
+      if (error && error.name === 'MongoError' && error.code === 11000) {
         // Duplicate username
         throw new Error('User already exist!');
       }

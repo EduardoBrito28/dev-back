@@ -1,5 +1,6 @@
 import { Container } from 'typedi';
 import UserService from '../../services/users';
+import { Request, Response, NextFunction } from 'express';
 
 /**
  * Attach user to req.user
@@ -7,20 +8,22 @@ import UserService from '../../services/users';
  * @param {*} res  Express res Object
  * @param {*} next  Express next Function
  */
-const attachCurrentUser = async (req, res, next) => {
+const attachCurrentUser = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const userServiceInstance = Container.get(UserService);
-    const userRecord = await userServiceInstance.findOne(req.auth.id);
+  const auth = (req as any).auth;
+  const userRecord = await userServiceInstance.findOne({ where: { id: auth.id } as any });
     if (!userRecord) {
       return res.sendStatus(401);
     }
     const currentUser = userRecord;
     Reflect.deleteProperty(currentUser, 'password');
     Reflect.deleteProperty(currentUser, 'salt');
-    req.currentUser = currentUser;
-    req.currentUser.os = req.auth.os;
+  (req as any).currentUser = currentUser;
+  // If you need to keep metadata from the token, attach it under a separate property
+  // (req as any).currentUserMeta = { os: auth.os };
     return next();
-  } catch (e) {
+  } catch (e: any) {
     console.log(' Error attaching user to req');
     console.log(e);
     return next(e);
