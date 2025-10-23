@@ -27,6 +27,7 @@ export default async function seedDirecoesGabinetes(dataSource: DataSource) {
     { sigla: 'DMF', nome: 'Direcção Financeira' },
     { sigla: 'DBE', nome: 'Direcção de Banca Electrónica' },
     { sigla: 'DPB', nome: 'Direcção de Private Banking' },
+    { sigla: 'DPS', nome: 'Direcção de Património e Serviços' },
   ];
 
   const gabinetes = [

@@ -164,6 +164,13 @@ export default async function seedDepartamentos(dataSource: DataSource) {
     // DPB
     // -----------------------
     { sigla: 'RAC', nome: 'Departamento de Acompanhamento de Clientes Private', direcao: 'DPB' },
+
+    // -----------------------
+    // DPS
+    // -----------------------
+    { sigla: 'RIA', nome: 'Departamento de Infraestruturas e Arquivo', direcao: 'DPS' },
+    { sigla: 'RLG', nome: 'Departamento de Logística e Gestão de Serviços', direcao: 'DPS' },
+    { sigla: 'RSE', nome: 'Departamento de Segurança ', direcao: 'DPS' },
   ];
 
   for (const dep of departamentos) {
