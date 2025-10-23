@@ -186,7 +186,7 @@ export class UserService {
             tipoAdmin: user.superAdmin,
             perfil: {
                 ...this.mapPerfilSeguro(user.perfil),
-                permissoes: [{ restricao: user.perfil.restricao, acesso: Array.from(permissoesMap.values()) }]
+                permissoes: [{ restricao: user.perfil.restricao, papel:user.perfil.papel, acesso: Array.from(permissoesMap.values()) }]
             }
         };
 

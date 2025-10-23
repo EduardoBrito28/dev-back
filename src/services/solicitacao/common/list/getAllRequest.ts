@@ -139,6 +139,8 @@ export class ListagemSolicitacaoServicos {
 
         return {
             nome: utelizador?.nome || '',
+            papel: perfil.papel || '',
+            restricao: perfil.restricao || '',
             email: utelizador?.email || '',
             telefone: utelizador?.telefone || '',
             departamento: departamento?.nome || 'N/A',
